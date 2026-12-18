@@ -8,7 +8,8 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
       }
     }
   </script>
@@ -42,6 +43,20 @@
     <div id="stats">FPS: --</div>
     <div id="joystick"><div id="knob"></div></div>
     <button id="sprint" class="btn small-btn">CORRER</button>
+    <div id="weaponPanel">
+      <div id="weaponName">ARMA: AK-47</div>
+      <div id="weaponAmmo">30 / 120</div>
+      <div id="weaponChoices">
+        <button class="weapon-btn selected" data-weapon="AK-47">AK</button>
+        <button class="weapon-btn" data-weapon="USP">USP</button>
+        <button class="weapon-btn" data-weapon="G18">G18</button>
+        <button class="weapon-btn" data-weapon="Woodpecker">WOOD</button>
+      </div>
+      <div id="weaponActions">
+        <button id="fire" class="btn weapon-action">DISPARAR</button>
+        <button id="reload" class="btn weapon-action">RECARGAR</button>
+      </div>
+    </div>
     <button id="menuBtn" class="btn small-btn">MENÚ</button>
   </div>
 
