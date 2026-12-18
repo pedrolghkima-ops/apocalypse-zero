@@ -140,3 +140,31 @@ select {
   right: 24px;
   top: 8px;
 }
+
+/* Sistema de armas virtuales: controles táctiles */
+#weaponPanel {
+  position: fixed; right: 14px; bottom: 14px; z-index: 5;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  color: #fff; font: 700 12px system-ui, sans-serif;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: auto;
+}
+#weaponName, #weaponAmmo {
+  background: rgba(10,15,18,.72); padding: 5px 9px; border-radius: 6px;
+}
+#weaponChoices, #weaponActions { display:flex; gap:5px; }
+.weapon-btn, .weapon-action {
+  border: 1px solid rgba(255,255,255,.35); border-radius: 7px;
+  color: white; background: rgba(20,28,30,.86); padding: 9px 11px;
+  font-weight: 700; min-width: 42px;
+}
+.weapon-btn.selected { background:#b36b24; border-color:#ffd08a; }
+.weapon-action { background:rgba(132,52,32,.92); padding:10px 13px; }
+#fire { min-width:94px; }
+#reload { background:rgba(42,77,90,.94); }
+@media (max-width: 480px) {
+  #weaponPanel { right: 10px; bottom: 10px; }
+  .weapon-btn { padding:8px 9px; }
+}
+
+#sprint { bottom: 200px; }
