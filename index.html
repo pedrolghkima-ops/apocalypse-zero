@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>APOCALYPSE ZERO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <section id="menu" class="screen">
+    <h1>APOCALYPSE ZERO</h1>
+    <p class="sub">Fase 1 · base jugable</p>
+
+    <label>Calidad gráfica
+      <select id="quality">
+        <option value="BAJO">BAJO</option>
+        <option value="SUAVE">SUAVE</option>
+        <option value="ESTANDAR" selected>ESTÁNDAR</option>
+        <option value="ALTO">ALTO</option>
+        <option value="MAXIMO">MÁXIMO</option>
+      </select>
+    </label>
+
+    <label>Límite de FPS
+      <select id="fps"></select>
+    </label>
+    <p id="deviceInfo" class="small"></p>
+
+    <button id="play" class="btn">JUGAR</button>
+  </section>
+
+  <div id="hud" class="hidden">
+    <div id="stats">FPS: --</div>
+    <div id="joystick"><div id="knob"></div></div>
+    <button id="sprint" class="btn small-btn">CORRER</button>
+    <button id="menuBtn" class="btn small-btn">MENÚ</button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
