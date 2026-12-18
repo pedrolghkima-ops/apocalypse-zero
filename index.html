@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>APOCALYPSE ZERO</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d0f0c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="icon-192.png">
   <script type="importmap">
     {
       "imports": {
@@ -61,5 +65,8 @@
   </div>
 
   <script type="module" src="js/main.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
 </body>
 </html>
