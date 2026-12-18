@@ -3,10 +3,13 @@ import * as THREE from 'three';
 import { PRESETS, measureRefreshRate, supportedFpsOptions } from './quality.js';
 import { TerrainManager } from './terrain.js';
 import { Player } from './player.js';
+import { Vegetation } from './vegetation.js';
+import { createSkyTexture } from './sky.js';
+import { WeaponSystem } from './weapons.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('game');
-let renderer, scene, camera, terrain, player, running = false;
+let renderer, scene, camera, terrain, vegetation, player, weapons, running = false;
 let quality = PRESETS.ESTANDAR, fpsLimit = 30, lastFrame = 0, frameAcc = 0;
 let statsTimer = 0, frameCount = 0;
 
@@ -36,19 +39,22 @@ function setup() {
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x9fb3c0);
-  scene.fog = new THREE.Fog(0x9fb3c0, quality.viewDistance * 0.5, quality.viewDistance);
+  scene.background = createSkyTexture();
+  scene.fog = new THREE.Fog(0xc9d6dc, quality.viewDistance * 0.5, quality.viewDistance);
 
   camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.5, quality.viewDistance * 1.5);
 
   const sun = new THREE.DirectionalLight(0xffffff, 1.2);
   sun.position.set(200, 300, 100);
   sun.castShadow = quality.shadows;
+  scene.add(camera);   // necesario para que se vea el arma (hija de la cámara)
   scene.add(sun);
   scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x3a3a2a, 0.6));
 
   terrain = new TerrainManager(scene, quality);
+  vegetation = new Vegetation(scene, quality);
   player = new Player(camera, terrain);
+  weapons = new WeaponSystem(camera, scene);
   bindInput();
 }
 
@@ -121,6 +127,8 @@ function loop(now) {
 
   player.update(dt);
   terrain.update(player.pos.x, player.pos.z);
+  vegetation.update(player.pos.x, player.pos.z);
+  weapons?.update();
   renderer.render(scene, camera);
 
   frameCount++;

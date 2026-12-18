@@ -3,8 +3,6 @@
 // Las texturas son "tileables" (se repiten sin costuras) y se generan una sola vez.
 import * as THREE from 'three';
 
-const SIZE = 256;
-
 // Hash determinista y ruido de valor con periodo, para que la textura se repita sin costura.
 function hash(x, y, seed) {
   let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 2147483647);
@@ -41,7 +39,7 @@ function fbm(u, v, basePeriod, octaves, seed) {
 // Genera una textura PBR completa: color, rugosidad y normales.
 // spec: { colors: [[r,g,b], ...] colores de referencia, roughness: [min, max], seed }
 function buildPBR(spec) {
-  const n = SIZE;
+  const n = spec.size;   // resolución en píxeles (256, 512, 1024 o 2048)
   const height = new Float32Array(n * n);
   const albedo = new Uint8ClampedArray(n * n * 4);
   const rough = new Uint8ClampedArray(n * n * 4);
@@ -122,10 +120,12 @@ function buildPBR(spec) {
 }
 
 // Materiales compartidos (no se repiten en cada chunk).
-let cache = null;
-export function getTerrainMaterials() {
-  if (cache) return cache;
+// Cache por resolución: cada calidad usa su propia textura y se genera una sola vez.
+const cache = new Map();
+export function getTerrainMaterials(size = 1024) {
+  if (cache.has(size)) return cache.get(size);
   const ground = buildPBR({
+    size,
     seed: 7,
     colors: [
       [0.36, 0.34, 0.20],  // tierra seca
@@ -136,7 +136,7 @@ export function getTerrainMaterials() {
     roughness: [0.8, 1.0],
     bumpStrength: 3.0,
   });
-  cache = {
+  const built = {
     ground: new THREE.MeshStandardMaterial({
       map: ground.map,
       roughnessMap: ground.roughnessMap,
@@ -147,5 +147,6 @@ export function getTerrainMaterials() {
       metalness: 0,
     }),
   };
-  return cache;
+  cache.set(size, built);
+  return built;
 }

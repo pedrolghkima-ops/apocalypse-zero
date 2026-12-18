@@ -86,7 +86,7 @@ export class TerrainManager {
     this.radius = quality.chunkRadius;
     this.segments = quality.terrainSegments || 24;
     this.chunks = new Map(); // "cx,cz" -> mesh
-    this.material = getTerrainMaterials().ground; // compartido por todos los chunks
+    this.material = getTerrainMaterials(quality.texSize || 1024).ground; // compartido por todos los chunks
   }
 
   key(cx, cz) { return cx + ',' + cz; }
